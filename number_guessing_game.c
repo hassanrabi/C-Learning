@@ -7,9 +7,22 @@ int main() {
     srand(time(NULL));
 
     // Generate a random number between 1 and 100
-    int random_number = (rand() % 100) + 1;
+    int randomNumber = (rand() % 100) + 1;
+    int guessed, numOfGuess;
+    numOfGuess = 0;
 
-    printf("Random number: %d\n", random_number);
+    do{
+        printf("Guess a number: \n");
+        scanf("%d", &guessed);
 
+        if(guessed > randomNumber){
+            printf("Too High!\n");
+        } else if(guessed < randomNumber){
+            printf("Too Low!\n");
+        }
+        numOfGuess += 1;
+    } while (guessed != randomNumber);
+    
+    printf("Congratulations! You've guessed the number in %d tries", numOfGuess);
     return 0;
 }
